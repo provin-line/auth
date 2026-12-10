@@ -60,7 +60,7 @@ ARG SCAFFOLD_ARGS=""
 # Pinned to a Node minor tag: a rebuild picks up that minor's patch releases
 # while it is current, but Docker stops updating the tag once a newer minor
 # ships. Dependabot (.github/dependabot.yml) proposes that bump.
-FROM node:24.22-alpine AS gen
+FROM node:24.23-alpine AS gen
 RUN apk add --no-cache git && npm install -g corepack@0.35.0 --force && corepack enable
 WORKDIR /src
 ARG GENERATOR
@@ -114,7 +114,7 @@ RUN --mount=type=secret,id=github_token \
 # actually runs, so a mistake in the restructure surfaces immediately instead
 # of waiting in a path nothing exercises. Shipping it earlier would repeat what
 # happened to provin.oss's quickstart §2f — documented, unexecuted, wrong.
-FROM node:24.22-alpine AS builder
+FROM node:24.23-alpine AS builder
 RUN apk add --no-cache git && npm install -g corepack@0.35.0 --force && corepack enable
 ARG ENTRY
 ARG GENERATOR
@@ -150,7 +150,7 @@ RUN --mount=type=secret,id=github_token \
 # and tested. node_modules is self-contained (pnpm's links stay within it), so
 # the copy runs as built. The policy-verifier's devDependencies stay in the
 # image; image size is not the goal here.
-FROM node:24.22-alpine AS runtime
+FROM node:24.23-alpine AS runtime
 RUN apk add --no-cache tini
 ENV NODE_ENV=production
 ARG PORT
